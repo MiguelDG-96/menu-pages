@@ -1,59 +1,162 @@
-# MenuPage
+Este proyecto está estructurado para:
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.5.
+Angular 21
 
-## Development server
+TailwindCSS
 
-To start a local development server, run:
+GSAP
 
-```bash
-ng serve
-```
+Arquitectura organizada por feature
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Mobile-first
 
-## Code scaffolding
+Datos manejados en arrays locales
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+📱 Restaurant Mobile Menu – Angular 21
+📌 Descripción
 
-```bash
-ng generate component component-name
-```
+Aplicación frontend desarrollada en Angular 21 que simula una carta digital de restaurante optimizada para dispositivos móviles.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+El proyecto está diseñado bajo arquitectura modular por feature, utilizando:
 
-```bash
-ng generate --help
-```
+Angular 21 (Standalone Components)
 
-## Building
+TailwindCSS (Mobile First)
 
-To build the project run:
+GSAP (Animaciones suaves)
 
-```bash
-ng build
-```
+Datos mockeados mediante arrays locales
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+No incluye backend. La información de los productos es gestionada localmente mediante estructuras tipadas.
+🎯 Objetivo del Proyecto
 
-## Running unit tests
+Construir una carta digital:
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Optimizada para celulares
 
-```bash
-ng test
-```
+Diseño tipo revista vertical
 
-## Running end-to-end tests
+Animaciones suaves
 
-For end-to-end (e2e) testing, run:
+Fácil de escalar hacia backend futuro
 
-```bash
-ng e2e
-```
+Lista para convertirse en PWA
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+📂 Estructura del Proyecto
+src/
+ ├── app/
+ │   ├── core/
+ │   │     └── (servicios globales futuros)
+ │   │
+ │   ├── shared/
+ │   │     ├── components/
+ │   │     └── interfaces/
+ │   │
+ │   ├── features/
+ │   │     └── menu/
+ │   │           ├── components/
+ │   │           │     └── menu-card/
+ │   │           │
+ │   │           ├── pages/
+ │   │           │     └── menu-page/
+ │   │           │
+ │   │           ├── models/
+ │   │           │     └── menu-item.model.ts
+ │   │           │
+ │   │           └── data/
+ │   │                 └── menu.data.ts
+ │   │
+ │   └── app.config.ts
+ │
+ └── assets/
+       └── images/
 
-## Additional Resources
+📦 Modelo de Datos
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Archivo:
+features/menu/models/menu-item.model.ts
+
+export interface MenuItem {
+  id: number;
+  name: string;
+  description: string;
+  price: number;
+  image: string;
+  category: string;
+  isPopular?: boolean;
+}
+
+📊 Datos Mock
+
+Archivo:
+
+features/menu/data/menu.data.ts
+
+Contiene un array tipado con todos los productos del restaurante.
+
+Ejemplo:
+
+export const MENU_ITEMS: MenuItem[] = [
+  {
+    id: 1,
+    name: 'Pizza Amazónica',
+    description: 'Queso, jamón, chorizo y salsa especial',
+    price: 32,
+    image: 'assets/images/pizza1.jpg',
+    category: 'Pizzas',
+    isPopular: true
+  }
+];
+
+🎨 Diseño Mobile-First
+
+Principios aplicados:
+
+Tamaño mínimo de texto: 16px
+
+Botones grandes y táctiles
+
+Bordes redondeados (rounded-2xl)
+
+Espaciado generoso
+
+Scroll vertical optimizado
+
+Sin dependencia de hover
+
+✨ Animaciones con GSAP
+
+Se utiliza GSAP para:
+
+Animación de entrada de tarjetas
+
+Fade-in suave
+
+Animaciones por categoría
+
+Posible integración futura con ScrollTrigger
+
+Instalación:
+npm install gsap
+
+Uso recomendado:
+
+Ejecutar animaciones en ngAfterViewInit
+
+Usar stagger para animaciones progresivas
+
+Evitar animaciones pesadas que afecten rendimiento móvil
+
+📱 Optimización para Restaurante Real
+
+Recomendaciones:
+
+Imágenes comprimidas (WebP recomendado)
+
+Lazy loading de imágenes
+
+Tamaño máximo por imagen: 150kb
+
+Evitar librerías innecesarias
+
+Tiempo de carga objetivo: < 2 segundos
